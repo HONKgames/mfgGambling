@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://dgr5wlwydlh7c"]
+
+[ext_resource type="Texture2D" uid="uid://cdtwetyw2gq2g" path="res://assets/piping.png" id="1_lthgn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sah34"]
+atlas = ExtResource("1_lthgn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gw5e6"]
+atlas = ExtResource("1_lthgn")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbivi"]
+atlas = ExtResource("1_lthgn")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4u0pm"]
+atlas = ExtResource("1_lthgn")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scy6j"]
+atlas = ExtResource("1_lthgn")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pm0ju"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sah34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gw5e6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbivi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4u0pm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_scy6j")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Pipetile" type="Node2D" unique_id=195490134]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=58224989]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5937969, 0.72043866, 1, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=881527731]
+modulate = Color(1, 0.9331793, 0.8931977, 1)
+z_index = 1
+texture_filter = 3
+sprite_frames = SubResource("SpriteFrames_pm0ju")
+frame_progress = 0.96227086
+
+[node name="Button" type="Button" parent="." unique_id=459933967]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
