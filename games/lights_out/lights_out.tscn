@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bq6o2lghnxf6y"]
+
+[ext_resource type="Script" uid="uid://x5liikf6sdut" path="res://games/lights_out/lights_out.gd" id="1_0rpfk"]
+
+[node name="LightsOut" type="Node2D" unique_id=1910174066]
+script = ExtResource("1_0rpfk")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1782104293]
+offset_left = 170.0
+offset_top = 60.0
+offset_right = 210.0
+offset_bottom = 100.0
