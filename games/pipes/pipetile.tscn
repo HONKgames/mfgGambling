@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dgr5wlwydlh7c"]
 
 [ext_resource type="Texture2D" uid="uid://cdtwetyw2gq2g" path="res://assets/piping.png" id="1_lthgn"]
+[ext_resource type="Script" uid="uid://bpr4xgr1qnqfk" path="res://games/pipes/pipetile.gd" id="1_sah34"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sah34"]
 atlas = ExtResource("1_lthgn")
@@ -46,6 +47,7 @@ animations = [{
 }]
 
 [node name="Pipetile" type="Node2D" unique_id=195490134]
+script = ExtResource("1_sah34")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=58224989]
 anchors_preset = 8
@@ -81,3 +83,5 @@ offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
 flat = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
