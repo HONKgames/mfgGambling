@@ -1,15 +1,26 @@
 [gd_scene format=3 uid="uid://df3aqsb85cjga"]
 
-[ext_resource type="Texture2D" uid="uid://d0xs5u3xfsks3" path="res://assets/traintracks.png" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://cjalm1q3l2rmc" path="res://player.gd" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://d3efjfrepaclo" path="res://assets/cat.png" id="3_1bvp3"]
 
-[node name="main" type="Node3D" unique_id=1644604106]
+[sub_resource type="PlaneMesh" id="PlaneMesh_et6nl"]
 
-[node name="FieldSprite" type="Sprite3D" parent="." unique_id=1987496169]
-transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 0, 0)
-pixel_size = 0.005
-texture = ExtResource("1_h2yge")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0xm2m"]
+load_path = "res://.godot/imported/grass.png-a207bda4a53e32c7645a41ec6d1c234e.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_usyla"]
+transparency = 2
+alpha_scissor_threshold = 0.52
+alpha_antialiasing_mode = 0
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+albedo_texture = SubResource("CompressedTexture2D_0xm2m")
+disable_receive_shadows = true
+
+[sub_resource type="HeightMapShape3D" id="HeightMapShape3D_et6nl"]
+
+[node name="main" type="Node3D" unique_id=1644604106]
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=974661097]
 script = ExtResource("1_ig7tw")
@@ -27,3 +38,13 @@ texture = ExtResource("3_1bvp3")
 
 [node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1431056979]
 transform = Transform3D(1, 0, 0, 0, 0.40354535, 0.91495967, 0, -0.91495967, 0.40354535, 0, 1.1755947, 1.0023828)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1383127410]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1172854390]
+editor_description = "Texture needs to be set to Nearest to avoid blurry look"
+mesh = SubResource("PlaneMesh_et6nl")
+surface_material_override/0 = SubResource("StandardMaterial3D_usyla")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=732132850]
+shape = SubResource("HeightMapShape3D_et6nl")
