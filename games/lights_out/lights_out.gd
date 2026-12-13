@@ -49,7 +49,10 @@ func scramble(moves: int) -> void:
 
 func update_visuals() -> void:
 	for x in buttons.size():
-		buttons[x].modulate = Color.YELLOW if grid[x] else Color(0.2, 0.2, 0.2)
+		var s: StyleBoxFlat = StyleBoxFlat.new()
+		s.bg_color = Color(1.0, 0.9, 0.3) if grid[x] else Color(0.15, 0.15, 0.15)
+		for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+			buttons[x].add_theme_stylebox_override(st, s)
 
 func _on_cell_pressed(x: int, y: int) -> void:
 	toggle(x, y)
