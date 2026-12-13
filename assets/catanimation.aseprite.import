@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://bc6sdvnv725ti"
+path="res://.godot/imported/catanimation.aseprite-3e7477aa3257c7af9419023a8d7f5819.res"
+
+[deps]
+
+source_file="res://assets/catanimation.aseprite"
+dest_files=["res://.godot/imported/catanimation.aseprite-3e7477aa3257c7af9419023a8d7f5819.res"]
+
+[params]
+
