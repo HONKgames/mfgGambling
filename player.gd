@@ -8,16 +8,17 @@ func _ready():
 	SCREEN_SIZE = get_viewport_rect().size
 	
 func _physics_process(delta: float) -> void:
-	var velocity = Vector2.ZERO # The player's movement vector.
-	if Input.is_action_pressed("move_right"):
-		velocity.x += 1
-		$AnimatedSprite2D.play("move_right")
-	if Input.is_action_pressed("move_left"):
-		velocity.x -= 1
-		$AnimatedSprite2D.play("move_left")
-	if velocity.length() > 0:
-		velocity = velocity.normalized() * SPEED
+	var dir := Input.get_axis("move_left", "move_right")
+	velocity = Vector2(dir * SPEED, 0)
+
+	if dir > 0:
+		$AnimatedSprite2D.play("moving_right")
+	elif dir < 0:
+		$AnimatedSprite2D.play("moving_left")
 	else:
 		$AnimatedSprite2D.stop()
-	position += velocity * delta
-	position = position.clamp(Vector2.ZERO, SCREEN_SIZE)
+	move_and_slide()
+	
+	#for i in get_slide_collision_count():
+	#	var c := get_slide_collision(i)
+	#	print("Hit: ", c.get_collider().name, " at ", c.get_position())

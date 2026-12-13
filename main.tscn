@@ -5,6 +5,18 @@
 [ext_resource type="Texture2D" uid="uid://bjvtnvueu2gne" path="res://assets/grass.png" id="2_h2yge"]
 [ext_resource type="SpriteFrames" uid="uid://cv5h6ni2q56tp" path="res://assets/catanimation.res" id="3_lquwl"]
 
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_uetk2"]
+a = Vector2(-49, -16)
+b = Vector2(-49, 20)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_et6nl"]
+a = Vector2(49, -16)
+b = Vector2(49, 20)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1bvp3"]
+radius = 3.0
+height = 10.0
+
 [node name="main" type="Node2D" unique_id=88358777]
 
 [node name="Cabin" type="Sprite2D" parent="." unique_id=2068282939]
@@ -12,14 +24,19 @@ texture = ExtResource("1_0xm2m")
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1151392835]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1493493967]
-polygon = PackedVector2Array(0, 0)
-disabled = true
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=523271367]
+shape = SubResource("SegmentShape2D_uetk2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=998309873]
+shape = SubResource("SegmentShape2D_et6nl")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=875523416]
 script = ExtResource("2_1bvp3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2090440547]
+position = Vector2(0, 1.5)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_1bvp3")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=466525943]
 zoom = Vector2(5, 5)
@@ -27,8 +44,7 @@ zoom = Vector2(5, 5)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=890552998]
 position = Vector2(0, 1)
 sprite_frames = ExtResource("3_lquwl")
-animation = &"moving_right"
-frame_progress = 0.82417613
+animation = &"moving_left"
 metadata/_aseprite_wizard_interface_config_ = {
 "pending_changes": {
 "embed_tex": true,
@@ -41,7 +57,7 @@ metadata/_aseprite_wizard_interface_config_ = {
 "should_round_fps": true,
 "slice": "",
 "source": "res://catanimation.aseprite",
-"source_uid": 7329940159862545785
+"source_uid": -1
 }
 }
 

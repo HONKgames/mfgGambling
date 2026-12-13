@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csevcoaifjisx"
-path="res://.godot/imported/catanimation.png-d2f0e3d2ff15d6e9214cb8581226de18.ctex"
+path="res://.godot/imported/catanimation.png-bbf321204f75eb87e141c15930c8011d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://catanimation.png"
-dest_files=["res://.godot/imported/catanimation.png-d2f0e3d2ff15d6e9214cb8581226de18.ctex"]
+source_file="res://assets/catanimation.png"
+dest_files=["res://.godot/imported/catanimation.png-bbf321204f75eb87e141c15930c8011d.ctex"]
 
 [params]
 
